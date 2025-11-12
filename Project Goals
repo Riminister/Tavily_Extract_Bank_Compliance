@@ -1,0 +1,32 @@
+Overall Goal:
+Create an api that returns info from a certain date on banking compliance
+
+Step by Step
+1 . API call is made
+2. Calls Tavily API to perfrom advanced AI search 
+3. Search returns relevant data in json format
+4. All data is than again filtered to and given a relevance score
+5. Most important data is transmitted to the API caller in Json format
+
+Recommended architecture
+1. API call received (with date parameter)
+   ↓
+2. Tavily API search (banking compliance + date in query)
+   ↓
+3. OpenAI API processes results:
+   - Filters by relevance to private banking/compliance
+   - Scores each result (0-1 or 0-10)
+   - Extracts key compliance information
+   - Checks date relevance
+   ↓
+4. Return filtered, scored JSON to API caller
+
+Structure
+Client Application
+    ↓
+    Calls Your Compliance API (one call)
+        ↓
+        ├─→ Calls Tavily API (internal)
+        ├─→ Calls OpenAI API (internal)
+        ├─→ Filters & scores (internal)
+        └─→ Returns formatted results
